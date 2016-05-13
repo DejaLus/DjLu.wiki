@@ -72,11 +72,31 @@ folder contains different files:
   on DjLu's interface (title, authors, publication info, tags, etc.)
 * A BibTex file that contains the BibTex entry of the paper. We highly suggest
   the entry to use the paper's ID as citation key.
-* An optional Markdown file with your notes about the paper.
+* An _optional_ Markdown file with your notes about the paper.
 
 Each of these files must be named with the paper ID followed by the correct
 extension (`.json`, `.bib`, `.md`). For example `JohnDoe2016.json` for the
 example above.
+
+### JSON format
+
+The JSON file can contain the fields described below:
+
+```js
+{
+    "title": "Paper's title",
+    "authors": ["LastName, FirstName", "LastName, FirstName", ...],
+    "year": "2016",
+    "date_added": "2016-04-22 15:48", // YYYY-MM-DD HH:MM
+    "in": "Journal Name", // abbreviation suggested
+    "url": "...", // URL to the PDF
+    "rating": 4.3, // rating of the paper (out of 5)
+    "tags_reading": ["reading", ...], // tags about reading status
+    "tags_content": ["deep", "rnn", ...], // tags about the content of the paper
+    "tags_notes": [...], // tags to take short notes about the paper
+    "secret": "vknUXt5R8YVG3fqL5JyaXjrY" // secret key to allow public access to your ref
+}
+```
 
 ## Short references
 
