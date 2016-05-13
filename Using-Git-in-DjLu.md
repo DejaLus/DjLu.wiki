@@ -1,0 +1,85 @@
+DjLu allows you to store your papers library in a git repository. This offers
+various advantages:
+
+* You stay in control of your library (DjLu does not store anything outside of
+  your repository), so you can always keep your data and leave (we only use
+  very simple human readable files).
+* You can sync your git repo on your personal computer and keep an offline
+  access to it.
+* You can edit your library manually (add, remove, edit papers stored in your
+  library), which can be especially convenient to take notes.
+
+This page will give you all the information you need to know to make use of this
+feature properly, because as you could have guessed, this great power comes with
+great responsibilities.
+
+# Setup
+
+To setup git for your DjLu account, you need to go to the Settings of your
+account and follow the instructions there.
+
+_**Note:** To use git with DjLu, your DjLu account must have the correct rights.
+If you don't the information will show up in the Settings form and you will have
+to ask your DjLu admin to set it up._
+
+The principle of the setup is that the DjLu server will clone your git
+repository from the _git clone path_ you will provide it. To be able to do so,
+the server will try to clone the repository through SSH and will authenticate
+itself using an SSH key.
+
+Therefore, for the process to work, you must allow read / write access to your
+git repository to the SSH key of the DjLu server. To do so, you can get the SSH
+public key that the server will use for your account in the Settings.
+
+On GitHub, we suggest you use the
+[Deploy Key](https://developer.github.com/guides/managing-deploy-keys/#deploy-keys)
+feature.
+
+# Papers organization
+
+Each paper in your library consists in a folder or a file in your git
+repository depending on the type of paper.
+
+As you know, there are two types of papers allowed in DjLu, either full
+references (with structured data, bibtex and notes) or temporary short
+references that only consists in a blob of text to allow quick add of papers
+in your library.
+
+Full references are contained in folders while short references are simple text
+files.
+
+## Papers identifiers
+
+Each paper has an ID that must be letters and numbers only. The name of the
+paper's folder or file must be the ID of the paper, and can be followed by an
+underscore followed by whatever characters you want.
+
+If it's a short reference, the filename must ends with `.txt`.
+
+**Example:** A paper with the ID _JohnDoe2016_ can be stored in a folder called
+`JohnDoe2016` or `JohnDoe2016_Title_of_the_paper` for example (or a paper in a
+file ending with `.txt`).
+
+Of course, **papers identifiers must be unique in your library**. An ID clash
+will produce unexpected results.
+
+## Full references
+
+A full reference paper is stored in a folder starting with its identifier. This
+folder contains different files:
+
+* A JSON file that contains the metadata about the paper that will be displayed
+  on DjLu's interface (title, authors, publication info, tags, etc.)
+* A BibTex file that contains the BibTex entry of the paper. We highly suggest
+  the entry to use the paper's ID as citation key.
+* An optional Markdown file with your notes about the paper.
+
+Each of these files must be named with the paper ID followed by the correct
+extension (`.json`, `.bib`, `.md`). For example `JohnDoe2016.json` for the
+example above.
+
+## Short references
+
+Short references are a single file which name starts with the ID and ends with
+the `.txt` extension. This file contains raw text that will be parsed as
+Markdown to allow some very light markup.
