@@ -88,13 +88,15 @@ The JSON file can contain the fields described below:
     "authors": ["LastName, FirstName", "LastName, FirstName", ...],
     "year": "2016",
     "date_added": "2016-04-22 15:48", // YYYY-MM-DD HH:MM
-    "in": "Journal Name", // abbreviation suggested
-    "url": "...", // URL to the PDF
-    "rating": 4.3, // rating of the paper (out of 5)
+    "in": "Journal Name",             // abbreviation suggested
+    "url": "...",                     // URL to the PDF
+    "rating": 4.3,                    // rating of the paper (out of 5)
     "tags_reading": ["reading", ...], // tags about reading status
-    "tags_content": ["deep", "rnn", ...], // tags about the content of the paper
-    "tags_notes": [...], // tags to take short notes about the paper
-    "secret": "vknUXt5R8YVG3fqL5JyaXjrY" // secret key to allow public access to your ref
+    "tags_content": ["deep", ...],    // tags about the content of the paper
+    "tags_notes": [...],              // tags to take short notes about the paper
+    "secret": "vknUXt5R8YVG3fqL5JyaXjrY" // secret key to allow public access to
+                                         // your ref. Paper will be private if
+                                         // `secret` is absent or empty
 }
 ```
 
@@ -103,3 +105,21 @@ The JSON file can contain the fields described below:
 Short references are a single file which name starts with the ID and ends with
 the `.txt` extension. This file contains raw text that will be parsed as
 Markdown to allow some very light markup.
+
+
+# Commit, push, pull, conflicts
+
+When using git for DjLu, you will of course have to handle all git actions both
+on the DjLu UI and on any other place where you want to sync / edit your
+library.
+
+For now, DjLu UI only gives you access to 3 git actions:
+
+* Clone from the Settings
+* Commit of all the modifications done on the UI
+* Pull from the remote git server
+
+DjLu do not provide tools for more advanced git actions and for conflicts
+resolution. That is why for now, you must absolutely avoid producing conflicts
+by making sure any commit made on the remote has been pulled before making
+modifications. If you produce conflicts, contact your DjLu administrator.
