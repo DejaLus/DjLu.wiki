@@ -9,9 +9,10 @@ various advantages:
 * You can edit your library manually (add, remove, edit papers stored in your
   library), which can be especially convenient to take notes.
 
-This page will give you all the information you need to know to make use of this
-feature properly, because as you could have guessed, this great power comes with
-great responsibilities.
+**To make use of this feature properly you _must_ read this page**, because as
+you could have guessed, this great power comes with great responsibilities.
+If you do not edit your library properly, it will produce errors or weird behavior
+on the DjLu web app.
 
 # Setup
 
@@ -123,3 +124,25 @@ DjLu do not provide tools for more advanced git actions and for conflicts
 resolution. That is why for now, you must absolutely avoid producing conflicts
 by making sure any commit made on the remote has been pulled before making
 modifications. If you produce conflicts, contact your DjLu administrator.
+
+# In a nutshell, what should you be careful about?
+
+When you manually edit your library, the important things you should be
+careful about are:
+
+* making sure to keep the JSON file of the papers valid. If you're not sure
+  if it's still valid, put it in an online JSON parser. Especially please mind
+  trailing commas which are not allowed in JSON
+  (_e.g._ you must remove the last comma in `{"k1": "v1", "k2": "v2",}`)
+  and don't forget to put double quotes around keys and strings (single quotes
+  are invalid).
+* avoiding key clash by having multiple papers with the same key
+* avoiding to produce git conflicts on the DjLu server by pushing your changes
+  made on the server before making local edits and pulling the repo before making
+  changes on the server.
+
+# So, you broke something?
+
+If you see weird behavior on the web app, you can try to solve it yourself by
+reverting the last commit(s) or fixing the errors. You you still have trouble,
+ask your DjLu administrator.
