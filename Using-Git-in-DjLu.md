@@ -14,6 +14,13 @@ you could have guessed, this great power comes with great responsibilities.
 If you do not edit your library properly, it will produce errors or weird behavior
 on the DjLu web app.
 
+# Table of contents
+
+* [Setup](https://github.com/DejaLus/DjLu/wiki/Using-Git-in-DjLu#setup)
+* [Papers organization](https://github.com/DejaLus/DjLu/wiki/Using-Git-in-DjLu#papers-organization)
+* [Commit, push, pull, conflicts](https://github.com/DejaLus/DjLu/wiki/Using-Git-in-DjLu#commit-push-pull-conflicts)
+* [Let's sum up](https://github.com/DejaLus/DjLu/wiki/Using-Git-in-DjLu#lets-sum-up)
+
 # Setup
 
 To setup git for your DjLu account, you need to go to the Settings of your
