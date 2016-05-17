@@ -125,7 +125,9 @@ resolution. That is why for now, you must absolutely avoid producing conflicts
 by making sure any commit made on the remote has been pulled before making
 modifications. If you produce conflicts, contact your DjLu administrator.
 
-# In a nutshell, what should you be careful about?
+# Let's sum up
+
+## In a nutshell, what should you be careful about?
 
 When you manually edit your library, the important things you should be
 careful about are:
@@ -141,7 +143,7 @@ careful about are:
   made on the server before making local edits and pulling the repo before making
   changes on the server.
 
-# So, you broke something?
+## So, you broke something?
 
 If you see weird behavior on the web app, you can try to solve it yourself by
 reverting the last commit(s) or fixing the errors. You you still have trouble,
